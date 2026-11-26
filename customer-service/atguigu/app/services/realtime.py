@@ -1,6 +1,8 @@
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from atguigu.app.models.models import Message, Conversation, RealtimeEvent
+from atguigu.common.utils import get_utcnow
 
 
 class RealTimeService:
@@ -47,3 +49,18 @@ class RealTimeService:
                 target = target_channel,
                 data = channel_data
             ))
+
+    async def get_unpublish_event(self):
+        """
+        职责：领取待发布的事件
+        :return:
+        """
+        stmt = select(RealtimeEvent).where(RealtimeEvent.published_at.is_(None)).order_by(RealtimeEvent.id)
+        return await self._session.scalar(stmt)
+
+    async def mark_published(self, event: RealtimeEvent):
+
+        # 修改
+        event.published_at = get_utcnow()
+        # 刷盘
+        await  self._session.commit()

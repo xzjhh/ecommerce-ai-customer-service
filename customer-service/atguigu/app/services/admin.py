@@ -43,7 +43,7 @@ class AdminService:
         :return:
         """
         # 1.定义查询SQL语句
-        stmt = select(Handoff).where(Handoff.status.in_([HandoffStatus.WAITING,HandoffStatus == HandoffStatus.ACTIVE])).order_by(
+        stmt = select(Handoff).where(Handoff.status.in_([HandoffStatus.WAITING,HandoffStatus.ACTIVE])).order_by(
             Handoff.created_at
         )
 
@@ -89,6 +89,9 @@ class AdminService:
 
         #4. 调用保存人工的回复方法
         self.save_human_reply(conversation,reply_text=f"客服 {staff_id} 已经接入工单，请问您有什么需要帮助的?")  # 开场白
+
+        # 5. 提交
+        await self._session.commit()
 
     async def _get_handoff_conversation(self, handoff_id: str) -> tuple[Handoff, Conversation]:
         """

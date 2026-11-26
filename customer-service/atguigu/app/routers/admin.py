@@ -22,7 +22,7 @@ async def get_messages_endpoint(handoff_id: str,
     return await service.get_messages(handoff_id)
 
 
-@router.post("/handoffs/{handoff_id}/accept",description="客服接收指定工单",status_code=status.HTTP_204_CREATED)
+@router.post("/handoffs/{handoff_id}/accept",description="客服接收指定工单",status_code=status.HTTP_204_NO_CONTENT)
 async def accept_handoff_endpoint(handoff_id: str,
                                   service:AdminServiceDep,
                                   staff_role:StaffRoleDep,
