@@ -6,6 +6,7 @@ from atguigu.agent.harness.tools.catelog import TOOL_CATALOG, ToolCategory
 from atguigu.agent.harness.validator.action import validate_action
 from atguigu.agent.harness.validator.answer import validate_answer
 from atguigu.agent.harness.validator.errors import ValidatedAgentOutputError
+from atguigu.agent.harness.validator.jev import check_output
 from atguigu.agent.llm.output import AgentOutput
 from atguigu.app.models.enums import ReplyType
 from atguigu.app.models.models import AgentToolCall
@@ -66,6 +67,9 @@ class Validator:
 
             # ⑥：事实校验(读)
             validate_answer(agent_output.text, successful_bs_tool_calls)
+
+            # jev 语言护栏校验answer
+            await check_output(agent_output.text, successful_bs_tool_calls)
 
 
             # ⑦：动作校验(写)
