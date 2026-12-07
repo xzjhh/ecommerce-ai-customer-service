@@ -48,7 +48,7 @@ async def check_input(message:list[dict[str,Any]]) -> tuple[bool,SkillCode | Non
             }
         )
 
-    skill = response.choices["skill"].choice
+    skill = response.choices["skills"].choice
     anger_score = response.scores["anger"].score
     anger_confidence = response.scores["anger"].confidence
     handoff = response.nouls["handoff"].noul
