@@ -38,3 +38,7 @@ Thumbs.db
 dist/
 build/
 *.egg-info/
+
+# frontend
+node_modules/
+.runtime/
